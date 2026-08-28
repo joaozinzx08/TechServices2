@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechServices - Central de Atendimento & Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header / Navbar Principal -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon-bg">
+                    <i data-lucide="headset" class="brand-icon"></i>
+                </div>
+                <div class="brand-info">
+                    <span class="brand-title">Tech<span>Services</span></span>
+                    <span class="brand-subtitle">Portal de Atendimento</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#novo-chamado" class="nav-item"><i data-lucide="plus-circle"></i> Novo Chamado</a>
+                <a href="#chamados" class="nav-item"><i data-lucide="ticket"></i> Chamados</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">TS</div>
+                <div class="user-info">
+                    <span class="user-name">Usuário Tech</span>
+                    <span class="user-role">Suporte TI</span>
+                </div>
+                <!-- Botão de Sair adicionado -->
+                <button id="btnLogout" class="btn-logout" title="Sair do sistema">
+                    <i data-lucide="log-out"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- Banner Hero com Métricas em Tempo Real -->
+        <section id="dashboard" class="hero-section">
+            <div class="hero-header">
+                <div>
+                    <h2>Central de Suporte e Gestão de Chamados</h2>
+                    <p>Monitore, abra e gerencie suas solicitações de TI em um só lugar.</p>
+                </div>
+                <a href="#novo-chamado" class="btn-hero">
+                    <i data-lucide="plus"></i> Abrir Solicitação
+                </a>
+            </div>
+
+            <!-- Cards de Métricas Rápidas -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon blue">
+                        <i data-lucide="ticket"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="statTotal">0</span>
+                        <span class="metric-label">Total de Chamados</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon yellow">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="statAbertos">0</span>
+                        <span class="metric-label">Em Aberto</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon red">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="statAltas">0</span>
+                        <span class="metric-label">Alta Prioridade</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon green">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="statAtendidos">0</span>
+                        <span class="metric-label">Resolvidos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout Grid Principal -->
+        <div class="dashboard-grid">
+
+            <!-- Formulário de Abertura de Chamado -->
+            <section id="novo-chamado" class="card form-card">
+                <div class="card-title-bar">
+                    <div class="card-icon"><i data-lucide="file-plus-2"></i></div>
+                    <div>
+                        <h3>Abrir Novo Chamado</h3>
+                        <p>Preencha com o máximo de detalhes para agilizar o atendimento.</p>
+                    </div>
+                </div>
+
+                <form id="formChamado" class="form-layout">
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="nome"><i data-lucide="user"></i> Nome Completo <span class="req">*</span></label>
+                            <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="email"><i data-lucide="mail"></i> E-mail Corporativo <span class="req">*</span></label>
+                            <input type="email" id="email" required placeholder="exemplo@techservices.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field-group">
+                            <label for="categoria"><i data-lucide="layers"></i> Categoria <span class="req">*</span></label>
+                            <select id="categoria" required>
+                                <option value="" disabled selected>Selecione a categoria...</option>
+                                <option value="Interface Web">Interface Web (Portal)</option>
+                                <option value="Aplicativo Mobile">Aplicativo Mobile</option>
+                                <option value="Rede / Acesso">Rede e Acessos</option>
+                                <option value="Hardware / Equipamento">Hardware e Periféricos</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="prioridade"><i data-lucide="flag"></i> Prioridade <span class="req">*</span></label>
+                            <select id="prioridade" required>
+                                <option value="Baixa">🟢 Baixa (Dúvida / Ajuste)</option>
+                                <option value="Média" selected>🟡 Média (Problema pontual)</option>
+                                <option value="Alta">🔴 Alta (Sistema travado/Erro crítico)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="assunto"><i data-lucide="bookmark"></i> Assunto / Resumo <span class="req">*</span></label>
+                        <input type="text" id="assunto" required placeholder="Ex: Erro ao enviar formulário no celular">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="descricao"><i data-lucide="align-left"></i> Descrição do Problema <span class="req">*</span></label>
+                        <textarea id="descricao" rows="4" required placeholder="Descreva o que ocorreu e o comportamento esperado..."></textarea>
+                    </div>
+
+                    <!-- Anexo de Arquivo -->
+                    <div class="field-group">
+                        <label><i data-lucide="paperclip"></i> Anexo / Print da Tela (Opcional)</label>
+                        <div class="file-dropzone" id="dropzone">
+                            <i data-lucide="upload-cloud"></i>
+                            <span>Arraste ou clique para anexar uma imagem/arquivo</span>
+                            <small>Formatos aceitos: PNG, JPG, PDF (Máx 5MB)</small>
+                            <input type="file" id="anexo" accept="image/*,.pdf" style="display:none;">
+                        </div>
+                        <div id="fileInfo" class="file-info"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="btnSubmit">
+                        <i data-lucide="send"></i>
+                        <span>Enviar Chamado</span>
+                    </button>
+                </form>
+
+                <div id="toastAlert" class="toast-alert"></div>
+            </section>
+
+            <!-- Painel Interativo de Chamados -->
+            <section id="chamados" class="card tickets-card">
+                <div class="card-title-bar">
+                    <div class="card-icon"><i data-lucide="list"></i></div>
+                    <div>
+                        <h3>Chamados Registrados</h3>
+                        <p>Filtre e gerencie as solicitações ativas no sistema.</p>
+                    </div>
+                </div>
+
+                <!-- Barra de Pesquisa e Filtros -->
+                <div class="filter-bar">
+                    <div class="search-input">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar por assunto, nome ou ID...">
+                    </div>
+                    <select id="filterPrioridade" class="filter-select">
+                        <option value="TODAS">Todas as Prioridades</option>
+                        <option value="Alta">🔴 Somente Alta</option>
+                        <option value="Média">🟡 Somente Média</option>
+                        <option value="Baixa">🟢 Somente Baixa</option>
+                    </select>
+                </div>
+
+                <!-- Lista Dinâmica de Chamados -->
+                <div id="listaChamados" class="tickets-wrapper">
+                    <!-- Gerado via script.js -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 <strong>TechServices IT Portal</strong> — Sistema Integrado de Chamados</p>
+            <div class="footer-status">
+                <span class="status-dot green"></span> Servidor On-line (Porta 3000)
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

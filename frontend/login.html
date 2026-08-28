@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechServices - Login TI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page">
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            
+            <!-- Cabeçalho / Logo -->
+            <div class="login-header">
+                <div class="login-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h2>Tech<span>Services</span></h2>
+                <span class="subtitle">Acesso Restrito TI</span>
+            </div>
+
+            <!-- Título da Ação -->
+            <div class="login-title-area">
+                <h3>Acesso ao Painel</h3>
+                <p>Digite suas credenciais de técnico para gerenciar os chamados.</p>
+            </div>
+
+            <!-- Formulário -->
+            <form id="formLogin" class="login-form">
+                <div class="form-group">
+                    <label for="usuario">
+                        <i data-lucide="user"></i> Usuário
+                    </label>
+                    <input type="text" id="usuario" placeholder="Digite seu usuário" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">
+                        <i data-lucide="lock"></i> Senha
+                    </label>
+                    <input type="password" id="senha" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i data-lucide="log-in"></i>
+                    <span>Entrar no Sistema</span>
+                </button>
+            </form>
+
+            <div id="toastAlert" class="toast-alert"></div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
